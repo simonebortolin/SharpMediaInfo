@@ -11,9 +11,9 @@
 
   <ItemGroup>
     <!-- Avalonia Core -->
-    <PackageReference Include="Avalonia" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
 
     <!-- Avalonia Cascadia Theme (brings Avalonia.Themes.Fluent along) -->
     <PackageReference Include="CascadiaUI" Version="0.3.0" />
@@ -28,11 +28,11 @@
     <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
     
     <!-- MVVM & DI -->
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
     
     <!-- Retry Logic -->
-    <PackageReference Include="Polly" Version="8.6.5" />
+    <PackageReference Include="Polly" Version="8.9.1" />
   </ItemGroup>
 
   <ItemGroup>

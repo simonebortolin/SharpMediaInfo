@@ -277,7 +277,7 @@ jobs:
             echo "::endgroup::"
           done
 
-      # Verify writes *.received.* next to the snapshot it did not match; show the start of
+      # Snapshot.cs writes *.received.* next to the snapshot it did not match; show the start of
       # each diff in the log so a snapshot failure is readable without downloading artifacts.
       - name: Show snapshot diffs
         if: failure()

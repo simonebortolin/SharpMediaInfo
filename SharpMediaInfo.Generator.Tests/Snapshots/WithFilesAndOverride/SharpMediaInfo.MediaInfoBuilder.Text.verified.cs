@@ -1,0 +1,186 @@
+using System;
+using System.Numerics;
+using SharpMediaInfo.Tracks;
+using SharpMediaInfo.Native;
+using SharpMediaInfo.Native.Enum;
+using SharpMediaInfo.Types;
+
+namespace SharpMediaInfo
+{
+  partial class MediaInfoBuilder
+  {
+    [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+    private TextTrack PopulateTextTrack(IMediaInfoNative mediaInfoNative, int index)
+    {
+      return new TextTrack
+      {
+        StreamCount = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamCount")),
+        StreamKind = mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamKind"),
+        StreamKindString = mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamKind/String"),
+        StreamKindID = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamKindID")),
+        StreamKindPos = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamKindPos")),
+        StreamOrder = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamOrder")),
+        FirstPacketOrder = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FirstPacketOrder")),
+        ID = mediaInfoNative.GetParameter(StreamKind.Text,index, "ID"),
+        IDString = mediaInfoNative.GetParameter(StreamKind.Text,index, "ID/String"),
+        OriginalSourceMediumID = mediaInfoNative.GetParameter(StreamKind.Text,index, "OriginalSourceMedium_ID"),
+        OriginalSourceMediumIDString = mediaInfoNative.GetParameter(StreamKind.Text,index, "OriginalSourceMedium_ID/String"),
+        UniqueID = mediaInfoNative.GetParameter(StreamKind.Text,index, "UniqueID"),
+        UniqueIDString = mediaInfoNative.GetParameter(StreamKind.Text,index, "UniqueID/String"),
+        MenuID = mediaInfoNative.GetParameter(StreamKind.Text,index, "MenuID"),
+        MenuIDString = mediaInfoNative.GetParameter(StreamKind.Text,index, "MenuID/String"),
+        Format = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format"),
+        FormatString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format/String"),
+        FormatInfo = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format/Info"),
+        FormatUrl = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format/Url"),
+        FormatCommercial = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Commercial"),
+        FormatCommercialIfAny = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Commercial_IfAny"),
+        FormatVersion = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Version"),
+        FormatProfile = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Profile"),
+        FormatCompression = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Compression"),
+        FormatSettings = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Settings"),
+        FormatSettingsWrapping = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_Settings_Wrapping"),
+        FormatAdditionalFeatures = mediaInfoNative.GetParameter(StreamKind.Text,index, "Format_AdditionalFeatures"),
+        InternetMediaType = mediaInfoNative.GetParameter(StreamKind.Text,index, "InternetMediaType"),
+        MuxingMode = mediaInfoNative.GetParameter(StreamKind.Text,index, "MuxingMode"),
+        MuxingModeMoreInfo = mediaInfoNative.GetParameter(StreamKind.Text,index, "MuxingMode_MoreInfo"),
+        CodecID = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID"),
+        CodecIDString = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID/String"),
+        CodecIDInfo = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID/Info"),
+        CodecIDHint = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID/Hint"),
+        CodecIDUrl = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID/Url"),
+        CodecIDDescription = mediaInfoNative.GetParameter(StreamKind.Text,index, "CodecID_Description"),
+        Duration = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration")),
+        DurationStart2end = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_Start2End")),
+        DurationStartCommand = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_Start_Command")),
+        DurationStart = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_Start")),
+        DurationEnd = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_End")),
+        DurationEndCommand = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_End_Command")),
+        DurationFirstFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_FirstFrame")),
+        DurationLastFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_LastFrame")),
+        DurationBase = mediaInfoNative.GetParameter(StreamKind.Text,index, "Duration_Base"),
+        SourceDuration = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_Duration")),
+        SourceDurationFirstFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_Duration_FirstFrame")),
+        SourceDurationLastFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_Duration_LastFrame")),
+        BitRateMode = mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Mode"),
+        BitRateModeString = mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Mode/String"),
+        BitRate = GetBitRateValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate")),
+        BitRateMinimum = GetBitRateValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Minimum")),
+        BitRateNominal = GetBitRateValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Nominal")),
+        BitRateMaximum = GetBitRateValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Maximum")),
+        BitRateEncoded = GetBitRateValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitRate_Encoded")),
+        Width = GetFrameSizeValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Width")),
+        Height = GetFrameSizeValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Height")),
+        DisplayAspectRatio = GetAspectRatioValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "DisplayAspectRatio")),
+        DisplayAspectRatioOriginal = GetAspectRatioValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "DisplayAspectRatio_Original")),
+        FrameRateMode = mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Mode"),
+        FrameRateModeString = mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Mode/String"),
+        FrameRateModeOriginal = mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Mode_Original"),
+        FrameRateModeOriginalString = mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Mode_Original/String"),
+        FrameRateMaximum = GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Maximum")),
+        FrameRateMaximumString = mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Maximum/String"),
+        FrameCount = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameCount")),
+        ElementCount = GetLongValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "ElementCount")),
+        SourceFrameCount = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_FrameCount")),
+        ColorSpace = mediaInfoNative.GetParameter(StreamKind.Text,index, "ColorSpace"),
+        ChromaSubsampling = mediaInfoNative.GetParameter(StreamKind.Text,index, "ChromaSubsampling"),
+        BitDepth = GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "BitDepth")),
+        BitDepthString = mediaInfoNative.GetParameter(StreamKind.Text,index, "BitDepth/String"),
+        CompressionMode = mediaInfoNative.GetParameter(StreamKind.Text,index, "Compression_Mode"),
+        CompressionModeString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Compression_Mode/String"),
+        CompressionRatio = GetDoubleValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Compression_Ratio")),
+        Delay = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay")),
+        DelaySettings = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Settings"),
+        DelayDropFrame = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_DropFrame"),
+        DelaySource = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Source"),
+        DelaySourceString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Source/String"),
+        DelayOriginal = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Original")),
+        DelayOriginalSettings = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Original_Settings"),
+        DelayOriginalDropFrame = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Original_DropFrame"),
+        DelayOriginalSource = mediaInfoNative.GetParameter(StreamKind.Text,index, "Delay_Original_Source"),
+        VideoDelay = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Video_Delay")),
+        TimeCodeFirstFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_FirstFrame")),
+        TimeCodeLastFrame = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_LastFrame")),
+        TimeCodeDropFrame = mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_DropFrame"),
+        TimeCodeSettings = mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_Settings"),
+        TimeCodeSource = mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_Source"),
+        TimeCodeMaxFrameNumber = mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_MaxFrameNumber"),
+        TimeCodeMaxFrameNumberTheory = mediaInfoNative.GetParameter(StreamKind.Text,index, "TimeCode_MaxFrameNumber_Theory"),
+        StreamSizeDemuxed = GetByteSizeValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamSize_Demuxed")),
+        Title = mediaInfoNative.GetParameter(StreamKind.Text,index, "Title"),
+        EncodedApplication = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application"),
+        EncodedApplicationString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application/String"),
+        EncodedApplicationCompanyName = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application_CompanyName"),
+        EncodedApplicationName = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application_Name"),
+        EncodedApplicationVersion = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application_Version"),
+        EncodedApplicationUrl = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Application_Url"),
+        EncodedLibrary = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library"),
+        EncodedLibraryString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library/String"),
+        EncodedLibraryCompanyName = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library_CompanyName"),
+        EncodedLibraryName = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library_Name"),
+        EncodedLibraryVersion = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library_Version"),
+        EncodedLibraryDate = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library_Date"),
+        EncodedLibrarySettings = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Library_Settings"),
+        EncodedOperatingSystem = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_OperatingSystem"),
+        Language = GetLanguageValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Language")),
+        LanguageMore = mediaInfoNative.GetParameter(StreamKind.Text,index, "Language_More"),
+        ServiceKind = mediaInfoNative.GetParameter(StreamKind.Text,index, "ServiceKind"),
+        ServiceKindString = mediaInfoNative.GetParameter(StreamKind.Text,index, "ServiceKind/String"),
+        Disabled = GetBoolValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Disabled")),
+        DisabledString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Disabled/String"),
+        Default = GetBoolValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Default")),
+        DefaultString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Default/String"),
+        Forced = GetBoolValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Forced")),
+        ForcedString = mediaInfoNative.GetParameter(StreamKind.Text,index, "Forced/String"),
+        AlternateGroup = mediaInfoNative.GetParameter(StreamKind.Text,index, "AlternateGroup"),
+        AlternateGroupString = mediaInfoNative.GetParameter(StreamKind.Text,index, "AlternateGroup/String"),
+        Summary = mediaInfoNative.GetParameter(StreamKind.Text,index, "Summary"),
+        EncodedDate = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encoded_Date"),
+        TaggedDate = mediaInfoNative.GetParameter(StreamKind.Text,index, "Tagged_Date"),
+        Encryption = mediaInfoNative.GetParameter(StreamKind.Text,index, "Encryption"),
+        EventsTotal = mediaInfoNative.GetParameter(StreamKind.Text,index, "Events_Total"),
+        EventsMinDuration = GetTimeSpanValue(mediaInfoNative.GetParameter(StreamKind.Text,index, "Events_MinDuration")),
+        EventsPopOn = mediaInfoNative.GetParameter(StreamKind.Text,index, "Events_PopOn"),
+        EventsRollUp = mediaInfoNative.GetParameter(StreamKind.Text,index, "Events_RollUp"),
+        EventsPaintOn = mediaInfoNative.GetParameter(StreamKind.Text,index, "Events_PaintOn"),
+        LinesCount = mediaInfoNative.GetParameter(StreamKind.Text,index, "Lines_Count"),
+        LinesMaxCountPerEvent = mediaInfoNative.GetParameter(StreamKind.Text,index, "Lines_MaxCountPerEvent"),
+        LinesMaxCharacterCount = mediaInfoNative.GetParameter(StreamKind.Text,index, "Lines_MaxCharacterCount"),
+        FirstDisplayDelayFrames = mediaInfoNative.GetParameter(StreamKind.Text,index, "FirstDisplay_Delay_Frames"),
+        FirstDisplayType = mediaInfoNative.GetParameter(StreamKind.Text,index, "FirstDisplay_Type"),
+        FrameRate = GetFrameRateValueNullable(
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate")),
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Num")),
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Den"))
+        ),
+        FrameRate_Minimum = GetFrameRateValueNullable(
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Minimum"))
+        ),
+        FrameRate_Nominal = GetFrameRateValueNullable(
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Nominal"))
+        ),
+        FrameRate_Original = GetFrameRateValueNullable(
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Original")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Original_Num")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "FrameRate_Original_Den"))
+        ),
+        StreamSize = GetByteSizeValue(
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamSize")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamSize_Proportion"))
+        ),
+        Source_StreamSize = GetByteSizeValue(
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_StreamSize")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_StreamSize_Proportion"))
+        ),
+        StreamSize_Encoded = GetByteSizeValue(
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamSize_Encoded")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "StreamSize_Encoded_Proportion"))
+        ),
+        Source_StreamSize_Encoded = GetByteSizeValue(
+          GetLongValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_StreamSize_Encoded")),
+          GetDoubleValueNullable(mediaInfoNative.GetParameter(StreamKind.Text,index, "Source_StreamSize_Encoded_Proportion"))
+        ),
+      };
+    }
+  }
+}

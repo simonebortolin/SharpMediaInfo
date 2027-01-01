@@ -8,6 +8,22 @@
       "matchManagers": ["nuget"],
       "groupName": "dotnet dependencies",
       "groupSlug": "dotnet"
+    },
+    {
+      "description": "Stay on the .NET 10 (LTS) servicing line",
+      "matchPackageNames": [
+        "Microsoft.Extensions.**",
+        "Microsoft.SourceLink.**",
+        "System.Text.Json"
+      ],
+      "allowedVersions": "<11"
+    },
+    {
+      "description": "Generators must not be built against a newer Roslyn than the compiler that loads them",
+      "matchPackageNames": [
+        "Microsoft.CodeAnalysis.CSharp"
+      ],
+      "enabled": false
     }
   ]
 }
