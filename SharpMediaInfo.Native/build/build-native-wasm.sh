@@ -12,6 +12,7 @@
 # zlib is NOT bundled: the .NET browser runtime already links its own libz.a
 # (standard zlib API), so MediaInfoLib is compiled against the zlib headers of
 # the extern/zlib submodule and resolves the symbols from the runtime at link time.
+# Brotli (compressed JPEG XL boxes) works the same way, with the extern/brotli headers.
 #
 # Usage: build-native-wasm.sh
 # Env:   EMSDK_PACK_DIR  override the Emscripten SDK pack directory (…/Microsoft.NET.Runtime.Emscripten.*.Sdk.<host>/<ver>)
@@ -22,6 +23,7 @@ native_proj="$(cd "$here/.." && pwd)"                   # .../SharpMediaInfo.Nat
 repo_root="$(cd "$native_proj/.." && pwd)"
 mediainfolib="$repo_root/extern/MediaInfoLib"
 zlib_src="$repo_root/extern/zlib"
+brotli_src="$repo_root/extern/brotli"
 rid="browser-wasm"
 
 if [ ! -f "$mediainfolib/Project/CMake/CMakeLists.txt" ]; then
@@ -91,6 +93,12 @@ wasm_flags="-fwasm-exceptions -msimd128 -O2 -DSIZE_T_IS_LONG"
 zlib_lib="$runtime_pack/runtimes/browser-wasm/native/libz.a"
 [ -f "$zlib_lib" ] || zlib_lib="$zlib_src/zlib.h"   # any existing file satisfies FindZLIB
 
+# Brotli: same as zlib.
+brotli_dec="$runtime_pack/runtimes/browser-wasm/native/libbrotlidec.a"
+brotli_common="$runtime_pack/runtimes/browser-wasm/native/libbrotlicommon.a"
+[ -f "$brotli_dec" ] || brotli_dec="$brotli_src/c/include/brotli/decode.h"
+[ -f "$brotli_common" ] || brotli_common="$brotli_src/c/include/brotli/decode.h"
+
 build_dir="$mediainfolib/Project/CMake/build-$rid"
 mkdir -p "$build_dir"
 
@@ -99,6 +107,8 @@ mkdir -p "$build_dir"
 emcmake cmake -S "$mediainfolib/Project/CMake" -B "$build_dir" \
   -DBUILD_ZENLIB=1 -DBUILD_ZLIB=0 -DBUILD_SHARED_LIBS=OFF \
   -DZLIB_INCLUDE_DIR="$zlib_src" -DZLIB_LIBRARY="$zlib_lib" \
+  -DBUILD_BROTLI=0 -DBROTLI_INCLUDE_DIR="$brotli_src/c/include" \
+  -DBROTLIDEC_LIBRARY="$brotli_dec" -DBROTLICOMMON_LIBRARY="$brotli_common" \
   -DCMAKE_DISABLE_FIND_PACKAGE_CURL=ON -DCMAKE_DISABLE_FIND_PACKAGE_TinyXML=ON \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_C_FLAGS="$wasm_flags" -DCMAKE_CXX_FLAGS="$wasm_flags" \

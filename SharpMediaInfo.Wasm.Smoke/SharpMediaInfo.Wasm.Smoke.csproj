@@ -16,6 +16,10 @@
     <ProjectReference Include="..\SharpMediaInfo\SharpMediaInfo.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\SharpMediaInfo.Native.Tests\Fixtures\JxlFixture.cs" Link="JxlFixture.cs" />
+  </ItemGroup>
+
   <!-- Project references don't flow NuGet native assets: link the static archive explicitly. -->
   <Import Project="..\SharpMediaInfo.Native\build\SharpMediaInfo.Native.Browser.targets" />
 </Project>

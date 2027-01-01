@@ -62,6 +62,18 @@ public class MediaInfoNativeTests
     }
 
     [Test]
+    public async Task OpenStream_JpegXl_ReadsBrotliCompressedExif()
+    {
+        using var stream = new MemoryStream(JxlFixture.CreateWithBrotliExif());
+        using var native = IMediaInfoNative.Create(parseCoverData: false);
+
+        native.OpenStream(stream);
+
+        await Assert.That(native.GetParameter(StreamKind.General, 0, "Format")).IsEqualTo("JPEG XL");
+        await Assert.That(native.GetParameter(StreamKind.General, 0, "Description")).IsEqualTo(JxlFixture.Description);
+    }
+
+    [Test]
     public async Task StandardReport_IsProduced()
     {
         var path = WavFixture.CreateTempWavFile();

@@ -22,7 +22,7 @@ Repository: <https://github.com/simonebortolin/SharpMediaInfo>
 ## Highlights
 
 - 🧩 **Native built from source** — `mediainfo.dll` / `libmediainfo.so` / `libmediainfo.dylib` are
-  compiled per RID from the pinned **MediaInfoLib** submodule (ZenLib statically bundled), so there
+  compiled per RID from the pinned **MediaInfoLib** submodule (ZenLib and Brotli statically bundled), so there
   is no download step and the exact sources are reproducible.
 - 🪢 **Modern interop** — the P/Invoke layer uses `[LibraryImport]` and marshals strings correctly on
   every OS (UTF‑16 wide API on Windows, UTF‑8 narrow API on Linux/macOS where `wchar_t` is 4 bytes).
@@ -58,7 +58,7 @@ The Avalonia GUI with the [Avalonia Cascadia Theme](https://github.com/simonebor
 | `SharpMediaInfo.*.Tests` | TUnit test suites | net10.0 |
 | `SharpMediaInfo.GUI.Avalonia.Browser` | The Avalonia app in the browser (WebAssembly, files are analyzed locally and never uploaded) | net10.0-browser |
 | `SharpMediaInfo.Wasm.Smoke` | WebAssembly smoke test (MediaInfoLib linked into the .NET wasm runtime, run with Node) | net10.0 (browser-wasm) |
-| `extern/MediaInfoLib`, `extern/ZenLib`, `extern/zlib` | Pinned native sources (submodules) | — |
+| `extern/MediaInfoLib`, `extern/ZenLib`, `extern/zlib`, `extern/brotli` | Pinned native sources (submodules) | — |
 
 ---
 
@@ -175,9 +175,9 @@ Dependabot keeps the GitHub Actions current and Renovate the NuGet dependencies.
 | RID | Toolchain |
 | --- | --- |
 | `win-x64`, `win-x86`, `win-arm64` | MSVC solution (`.sln`/`.slnx`) |
-| `linux-x64`, `linux-arm64` | CMake (ZenLib bundled, system zlib) |
-| `osx-x64`, `osx-arm64` | CMake (ZenLib bundled; `build-native.sh osx` builds both from one universal pass) |
-| `browser-wasm` | CMake + Emscripten of the .NET `wasm-tools` workload (`build-native-wasm.sh`): static `libmediainfo.a` with ZenLib, zlib from the .NET runtime |
+| `linux-x64`, `linux-arm64` | CMake (ZenLib and Brotli bundled, system zlib) |
+| `osx-x64`, `osx-arm64` | CMake (ZenLib and Brotli bundled; `build-native.sh osx` builds both from one universal pass) |
+| `browser-wasm` | CMake + Emscripten of the .NET `wasm-tools` workload (`build-native-wasm.sh`): static `libmediainfo.a` with ZenLib; zlib and Brotli from the .NET runtime |
 
 `browser-wasm` is built with the same Emscripten (and the same `-fwasm-exceptions -msimd128` flags) the
 .NET runtime is linked with, so no separate emsdk is needed. The `SharpMediaInfo.Wasm.Smoke` app links
@@ -210,7 +210,8 @@ saved through the browser's save dialog where it has one).
 Versions are pinned in `Directory.Build.props` (`MediaInfoVersion`, `LibZenVersion`); bumping them
 means updating the submodules to the matching tags. ZenLib has no release after v0.4.41, so it is
 pinned to the `master` commit current at the MediaInfoLib release (the MSVC2026 solution needs its
-`Project/MSVC2026` projects). The release version is `VersionPrefix` in
+`Project/MSVC2026` projects). Brotli (compressed JPEG XL metadata) is MediaArea's fork, pinned the
+same way. The release version is `VersionPrefix` in
 `BuildVersion.props`: bump it and merging to `master` tags and publishes `vX.Y.Z`.
 
 The **MediaInfo Bump** workflow (`.github/workflows/mediainfo-bump.yml`) does this automatically
@@ -222,7 +223,7 @@ Run it by hand from *Actions → MediaInfo Bump → Run workflow* (tick *dry run
 
 ## Technology
 
-- **MediaInfoLib** (native, MIT) built from source with ZenLib and zlib
+- **MediaInfoLib** (native, MIT) built from source with ZenLib, zlib and Brotli
 - **CommunityToolkit.Mvvm** — source-generated MVVM
 - **Avalonia UI** — cross-platform UI
 - **Polly** — resilient single-instance IPC

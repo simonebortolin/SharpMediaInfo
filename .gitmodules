@@ -7,3 +7,6 @@
 [submodule "extern/MediaInfoLib"]
 	path = extern/MediaInfoLib
 	url = https://github.com/MediaArea/MediaInfoLib.git
+[submodule "extern/brotli"]
+	path = extern/brotli
+	url = https://github.com/MediaArea/brotli.git

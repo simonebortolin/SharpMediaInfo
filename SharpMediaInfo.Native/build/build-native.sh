@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build libmediainfo from the pinned MediaInfoLib submodule via CMake.
-# ZenLib and zlib are bundled statically, producing a single self-contained
+# ZenLib and Brotli are bundled statically, producing a single self-contained
 # shared library. Used by local Linux/macOS builds, by WSL (driven from the
 # PowerShell script on Windows) and by CI.
 #
@@ -56,10 +56,13 @@ esac
 # ZenLib is bundled statically from the sibling submodule; zlib is taken from the
 # system (zlib1g-dev) to avoid the bundled-zlib ALIAS-target CMake issue. CURL and
 # TinyXML are optional/runtime and may be reported as "not found".
+# Brotli (compressed JPEG XL boxes) is bundled statically too: otherwise CMake would pick
+# the build machine's copy, if any (Homebrew's is single-architecture and breaks the
+# universal macOS link).
 # CMP0077=NEW makes ZenLib's option(BUILD_SHARED_LIBS) honour the OFF that MediaInfoLib
 # sets for it; otherwise ZenLib becomes a separate libzen shared library we don't ship.
 cmake -S "$mediainfolib/Project/CMake" -B "$build_dir" \
-  -DBUILD_ZENLIB=1 -DBUILD_SHARED_LIBS=ON \
+  -DBUILD_ZENLIB=1 -DBUILD_BROTLI=1 -DBROTLI_BUILD_TOOLS=OFF -DBUILD_SHARED_LIBS=ON \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_POLICY_DEFAULT_CMP0077=NEW \
