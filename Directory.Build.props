@@ -3,7 +3,7 @@
 
   <PropertyGroup>
     <!-- Central shared versions -->
-    <MediaInfoVersion>26.10</MediaInfoVersion>
+    <MediaInfoVersion>26.12</MediaInfoVersion>
     <LibZenVersion>0.4.41</LibZenVersion>
     <!-- Single source of truth for the .NET target framework used across the solution.
          Projects compose it (e.g. $(DotNetTfm)-windows); the source generator stays on

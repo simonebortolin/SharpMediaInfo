@@ -1,4 +1,5 @@
 using SharpMediaInfo;
+using SharpMediaInfo.Native.Tests.Fixtures;
 using SharpMediaInfo.Wasm.Smoke;
 
 // Exercises the native MediaInfoLib linked into the .NET WebAssembly runtime.
@@ -38,6 +39,14 @@ try
     {
         var media = MediaInfoBuilder.FromStream(sync).Build();
         Check("small WAV (Build, sync)", media.AudioCount == 1, $"audio={media.AudioCount}");
+    }
+
+    // Exif in a Brotli-compressed box: needs the Brotli decoder of the .NET runtime.
+    using (var jxl = new MemoryStream(JxlFixture.CreateWithBrotliExif()))
+    {
+        var media = await MediaInfoBuilder.FromStream(jxl).WithReports().BuildAsync();
+        Check("JPEG XL with Brotli-compressed Exif", media.InfoStandard?.Contains(JxlFixture.Description) == true,
+            $"images={media.ImageCount}");
     }
 }
 catch (Exception ex)

@@ -107,6 +107,12 @@ jobs:
           ZENLIB=$(git -C extern/ZenLib rev-list -1 --first-parent --before="$TAG_DATE" FETCH_HEAD)
           git -C extern/ZenLib checkout --quiet "$ZENLIB"
 
+          # Same for MediaArea's Brotli fork, which has no releases at all.
+          git submodule update --init extern/brotli
+          git -C extern/brotli fetch --quiet origin master
+          BROTLI=$(git -C extern/brotli rev-list -1 --first-parent --before="$TAG_DATE" FETCH_HEAD)
+          git -C extern/brotli checkout --quiet "$BROTLI"
+
           # vYY.MM -> YY.M.0, the NuGet-normalized form of the MediaInfo version.
           OLD_PREFIX=$(sed -n 's|.*<VersionPrefix>\(.*\)</VersionPrefix>.*|\1|p' BuildVersion.props | head -1)
           NEW_PREFIX="${LATEST%%.*}.$((10#${LATEST#*.})).0"
@@ -123,6 +129,7 @@ jobs:
           grep -q "<VersionPrefix>$NEW_PREFIX</VersionPrefix>" BuildVersion.props
 
           echo "zenlib=$(git -C extern/ZenLib rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "brotli=$(git -C extern/brotli rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
           echo "prefix=$NEW_PREFIX" >> "$GITHUB_OUTPUT"
 
           git diff --submodule=short
@@ -141,15 +148,16 @@ jobs:
           LATEST: ${{ steps.check.outputs.latest }}
           BRANCH: ${{ steps.check.outputs.branch }}
           ZENLIB: ${{ steps.bump.outputs.zenlib }}
+          BROTLI: ${{ steps.bump.outputs.brotli }}
           PREFIX: ${{ steps.bump.outputs.prefix }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$BRANCH"
           git add -A Directory.Build.props BuildVersion.props README.md \
-            SharpMediaInfo.Native.Tests/LibraryInfoTests.cs extern/MediaInfoLib extern/ZenLib
+            SharpMediaInfo.Native.Tests/LibraryInfoTests.cs extern/MediaInfoLib extern/ZenLib extern/brotli
           git commit -m "build: update MediaInfoLib to v$LATEST" \
-            -m "Bump the MediaInfoLib submodule from v$CURRENT to v$LATEST and align MediaInfoVersion ($LATEST) and the release VersionPrefix ($PREFIX). ZenLib moves to $ZENLIB, the master commit current at the MediaInfoLib v$LATEST release."
+            -m "Bump the MediaInfoLib submodule from v$CURRENT to v$LATEST and align MediaInfoVersion ($LATEST) and the release VersionPrefix ($PREFIX). ZenLib moves to $ZENLIB and Brotli to $BROTLI, the master commits current at the MediaInfoLib v$LATEST release."
           git push --force origin "HEAD:refs/heads/$BRANCH"
 
           gh pr create --base master --head "$BRANCH" \
@@ -158,6 +166,7 @@ jobs:
 
           - \`extern/MediaInfoLib\`: v$CURRENT → v$LATEST
           - \`extern/ZenLib\`: \`$ZENLIB\`, the ZenLib \`master\` commit current at the MediaInfoLib v$LATEST release
+          - \`extern/brotli\`: \`$BROTLI\`, the \`master\` commit of MediaArea's fork current at the same release
           - \`MediaInfoVersion\` → $LATEST, \`VersionPrefix\` → $PREFIX (merging tags and publishes \`v$PREFIX\`)
 
           This pull request was opened with \`GITHUB_TOKEN\`, so CI is started on the branch with \`workflow_dispatch\`: [CI runs for this branch](https://github.com/$GH_REPO/actions/workflows/ci.yml?query=branch%3A${BRANCH//\//%2F}). It builds and tests everything, without the PR pre-release."
