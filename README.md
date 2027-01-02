@@ -228,7 +228,7 @@ Run it by hand from *Actions → MediaInfo Bump → Run workflow* (tick *dry run
 - **CommunityToolkit.Mvvm** — source-generated MVVM
 - **Avalonia UI** — cross-platform UI
 - **Polly** — resilient single-instance IPC
-- **TUnit** + **Verify** — testing and snapshot testing
+- **TUnit** — testing; the generator's output is compared with `SharpMediaInfo.Generator.Tests/Snapshots` (`UPDATE_SNAPSHOTS=1` accepts changes)
 
 ## License
 

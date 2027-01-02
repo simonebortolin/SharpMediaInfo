@@ -55,7 +55,7 @@ namespace SharpMediaInfo.Generator.Tests
             await Assert.That(result.GeneratedTrees.Count()).IsEqualTo(2);
             await Assert.That(NormalizePath(result.GeneratedTrees[0].FilePath)).IsEqualTo($"SharpMediaInfo.Generator\\SharpMediaInfo.Generator.CsvSourceGenerator\\SharpMediaInfo.Tracks.{track}Track.g.cs");
             await Assert.That(NormalizePath(result.GeneratedTrees[1].FilePath)).IsEqualTo($"SharpMediaInfo.Generator\\SharpMediaInfo.Generator.CsvSourceGenerator\\SharpMediaInfo.MediaInfoBuilder.{track}.g.cs");
-            await Verify(WithNormalizedPaths(generatorResult.GeneratedSources));
+            await Snapshot.Match("WithFiles", generatorResult.GeneratedSources);
         }
 
         [Test]
@@ -91,21 +91,12 @@ namespace SharpMediaInfo.Generator.Tests
             await Assert.That(result.GeneratedTrees.Count()).IsEqualTo(2);
             await Assert.That(NormalizePath(result.GeneratedTrees[0].FilePath)).IsEqualTo($"SharpMediaInfo.Generator\\SharpMediaInfo.Generator.CsvSourceGenerator\\SharpMediaInfo.Tracks.{track}Track.g.cs");
             await Assert.That(NormalizePath(result.GeneratedTrees[1].FilePath)).IsEqualTo($"SharpMediaInfo.Generator\\SharpMediaInfo.Generator.CsvSourceGenerator\\SharpMediaInfo.MediaInfoBuilder.{track}.g.cs");
-            await Verify(WithNormalizedPaths(generatorResult.GeneratedSources));
+            await Snapshot.Match("WithFilesAndOverride", generatorResult.GeneratedSources);
         }
 
-        // Roslyn builds generated file paths with the platform separator; the expected paths and
-        // snapshots use '\', so normalize to that to keep one set of snapshots for every OS.
+        // Roslyn builds generated file paths with the platform separator; the expected paths
+        // use '\', so normalize to that on every OS.
         private static string NormalizePath(string path) => path.Replace('/', '\\');
-
-        // Same members, in the same order, as GeneratedSourceResult, so the snapshot format is unchanged.
-        private static IEnumerable<object> WithNormalizedPaths(IEnumerable<GeneratedSourceResult> sources) =>
-            sources.Select(source => new
-            {
-                SyntaxTree = source.SyntaxTree.WithFilePath(NormalizePath(source.SyntaxTree.FilePath)),
-                source.SourceText,
-                source.HintName,
-            }).ToList();
 
         internal class InMemoryAdditionalText(string path, string content) : AdditionalText
         {
